@@ -20,7 +20,7 @@ Understanding normal vs abnormal system behavior to help respond proactively and
 
 ## Implementation Considerations
 * Using alerts needs to decide who to send the alerts to, what the communications channel will be (e.g. email DL, teams channel, SMS), what the expected actions are, and what the response time objective is (SLO/SLA). Third party tools (e.g. PagerDuty) can be used by larger teams to coordinate dispatch, response and resolution of alerts.
+* In terms of prioritizing implementation of alerts, functions that users will notice is not working, and can easily communicate with the team about are less critical to have alerts on. For example in FOM the public site needs an outage alert much more than the admin site.
 * Platforms used (e.g. OpenShift vs AWS) and technology stacks (e.g. Spring Boot) provide a defined set of metrics as a starting point. Third party tools (e.g. Sentry, New Relic, Azure Application Insights) can be integrated with a code base to provide additional metrics beyond those available in the platform / technology stack.
 * Key metrics are typically displayed in a dashboard with the ability to change time periods and compare different metrics for the same time period. An example from AWS is provided below.
 ![AWS Sample Dashboard](https://user-images.githubusercontent.com/578228/186990818-de8669ae-93a0-4eef-a98d-ce518c6d40ae.png)
-
