@@ -3,8 +3,8 @@ These all relate to the following observability/alerting epic: As FOM production
 
 Requirement | Corresponding Metrics/Alerts
 -- | --
-Is FOM currently running overall? | Alert on failed health checks.
+Is FOM currently running overall? | % failed external health checks. Alert on failing external health checks.
 Are user interactions generally successful? | % of web responses with 5xx response codes (4xx response codes may be relevant as well)
-Is performance reasonable? | Web response times, typically measured at the 90th, 95th, and 99th percentiles.
+Is end user performance reasonable? | Web response times, typically measured at the 90th, 95th, and 99th percentiles.
   |  
 
