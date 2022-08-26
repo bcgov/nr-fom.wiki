@@ -6,5 +6,12 @@ Requirement | Corresponding Metrics/Alerts
 Is FOM currently running overall? | % failed external health checks. Alert on failing external health checks.
 Are user interactions generally successful? | % of web responses with 5xx response codes (4xx response codes may be relevant as well)
 Is end user performance reasonable? | Web response times, typically measured at the 90th, 95th, and 99th percentiles.
-  |  
+Are there particular operations that are too slow | Response times by API endpoint exceeding a threshold (e.g. 1500 ms)
+Are scheduled (batch) processes running? | Alert on failed executions of scheduled processes.
+Is FOM at risk for exhausting storage  | Monitor trend in % allocated storage used, alert if less than 10%. 
+
+
+(storage, compute, memory, network)
+troubleshooting performance
+logs
 
