@@ -6,7 +6,7 @@
 - Verify the certificates are updated
 
 
-Detailed Documentation:
+## Detailed Documentation:
 - Create a certificate request file (CSR)
    Derek has a script to auto generate that: https://github.com/bcgov/quickstart-openshift-helpers/blob/main/cert-setup/csr_generator.sh
    To run the script:
