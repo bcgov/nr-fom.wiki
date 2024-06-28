@@ -8,12 +8,12 @@
 
 ## Detailed Documentation:
 - Create a certificate request file (CSR)
-   Derek has a script to auto generate that: https://github.com/bcgov/quickstart-openshift-helpers/blob/main/cert-setup/csr_generator.sh
-   To run the script:
-        - clone the repo `git clone https://github.com/bcgov/quickstart-openshift-helpers.git`
-        - go to the script directory `cd cert-setup`
-        - run the script `sh csr_generator.sh` and provide our domain `fom-test.nrs.gov.bc.ca` in the popup questions  
-   The script will generate two files: `fom-test.nrs.gov.bc.ca.csr` and `fom-test.nrs.gov.bc.ca.key`
+   Derek has a script to auto generate that: https://github.com/bcgov/quickstart-openshift-helpers/blob/main/cert-setup/csr_generator.sh  
+   To run the script:  
+        - clone the repo `git clone https://github.com/bcgov/quickstart-openshift-helpers.git`  
+        - go to the script directory `cd cert-setup`  
+        - run the script `sh csr_generator.sh` and provide our domain `fom-test.nrs.gov.bc.ca` in the popup questions   
+   The script will generate two files: `fom-test.nrs.gov.bc.ca.csr` and `fom-test.nrs.gov.bc.ca.key`  
 - Create a service desk ticket: https://apps.nrs.gov.bc.ca/int/jira/servicedesk/customer/portal/1, follow the template shown from the script, attach the CSR file to the service desk request, and keep the key file safe (don't share the key file with anyone)
 ![Image](https://github.com/bcgov/nr-fom/assets/23131735/eaf2e263-6d68-4b8b-84bc-3ad51a95133f)
 - Once service desk picked it up, they will create a ticket on their side to apply for the new certificate, we just need to wait for their response
