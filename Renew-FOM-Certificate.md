@@ -41,3 +41,6 @@
          """
 
 Note: To run the script on Mac, comment out the lines where it has `${ACCEPT^}`. It's just trying to check capital letter "Y", just type "y" for all the questions while running the script
+
+- To verify certificate is updated, checking on the browser is the easiest way:
+![image](https://github.com/bcgov/nr-fom/assets/81595625/27ed6415-b749-4b27-a92b-6d3e12637a59)
