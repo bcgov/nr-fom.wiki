@@ -7,6 +7,7 @@ The cron job will use the same image that our database uses, so it comes with th
 FOM is using the [Openshift backup-container](https://github.com/BCDevOps/backup-container) for the database backup, so the backup files are stored under backups directory, with daily, weekly and monthly three folders. An example can be seen below (this is an example from another old project that is using backup-container):
 - Daily backup will be stored under `daily`
 - If it's Sunday, then the backup will be stored under `weekly`
+- Backup files are zipped sql files
 <img width="1408" alt="Screen Shot 2024-08-14 at 3 38 57 PM" src="https://github.com/user-attachments/assets/a9df3e80-3895-4791-a17e-0932923dc24b">
 
 ## Restore process
