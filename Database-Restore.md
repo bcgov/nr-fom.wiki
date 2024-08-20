@@ -13,13 +13,11 @@ FOM is using the [Openshift backup-container](https://github.com/BCDevOps/backup
 ## Restore process
 
 - Find the CronJob config in Openshift, update the environment variables in the yaml file 
-<img width="785" alt="image" src="https://github.com/user-attachments/assets/f90909cb-a765-41e9-91c9-ddd527fea0c5"> 
+  - **BACKUP_FILE_DIR** is where the backup file you want to restore is at
+  - **OLD_FOM_DATABASE_NAME** what we want to rename the existing "fom" database
 
-- **RESTORE_DIR** is where the backup file you want to restore is at, **TARGET_HOST** is the IP address of the database pod you want to run restore on top of  
-
-<img width="367" alt="Screen Shot 2024-08-19 at 4 17 55 PM" src="https://github.com/user-attachments/assets/75e345a1-2110-430c-bc1c-c90aa6daba42">
-
-<img width="1063" alt="image" src="https://github.com/user-attachments/assets/7a31a49b-ff57-4ae2-8134-09e6001364af">
+<img width="544" alt="image" src="https://github.com/user-attachments/assets/9b7b4ecb-4ebe-4060-8917-c6db9eb724a7">
+<img width="399" alt="Screen Shot 2024-08-20 at 3 44 58 PM" src="https://github.com/user-attachments/assets/3245ee9d-3f9a-4af1-8d05-05edcefa2f14">
 
 - Login to Openshift from command line  
 <img width="322" alt="Screen Shot 2024-08-19 at 4 20 09 PM" src="https://github.com/user-attachments/assets/78a1e25b-b2e9-465c-9e45-7088457b916a">
@@ -28,9 +26,14 @@ FOM is using the [Openshift backup-container](https://github.com/BCDevOps/backup
 
 The cron job for restoring database is running very fast. We want to keep an eye watching on it very closely, so we can find the error logs if anything wrong will happen. 
 
-While doing testing, we drop the existing fom database, and manually created a new empty one, and then run the restore cron job, to avoid conflicting errors (like table already exists error). But we shouldn't do this in TEST and PROD, it's unsafe. Some ideas we could do:
-- Create a new database that connects to a new volume (without running any data migration scripts)
-- Run the database restore on top of the new database
-- Let the api deployment points to the new database, and make sure everything works
-- Handle the old database (either remove it or rename it)
-- Rename the new database and new volume to follow our deployment template, so they can be picked up during our regular deployment process
+## Restore script logic
+The restore script inside the `db/openshift.deploy.yml` file will do:
+- Check if there is an existing sql file in the given backup file directory (in case we already unzip the backup file and get the sql file in the past)
+- If not found the sql file, try to find the zipped sql file and unzip it
+- Try to find the sql file again
+- If not found, then print "No backup SQL file is found" and do nothing
+- If found, run the database restore script:
+   - Connect to the database remotely
+   - Rename the existing "fom" database to <OLD_FOM_DATABASE_NAME> that we defined in the environment variable
+   - Create an empty database named "fom" (the backup file will run for database "fom", that's why we must name it "fom")
+   - Run the backup file
