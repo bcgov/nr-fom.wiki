@@ -16,8 +16,8 @@ FOM is using the [Openshift backup-container](https://github.com/BCDevOps/backup
   - **BACKUP_FILE_DIR** is where the backup file you want to restore is at
   - **OLD_FOM_DATABASE_NAME** what we want to rename the existing "fom" database
 
-<img width="544" alt="image" src="https://github.com/user-attachments/assets/9b7b4ecb-4ebe-4060-8917-c6db9eb724a7">
-<img width="399" alt="Screen Shot 2024-08-20 at 3 44 58 PM" src="https://github.com/user-attachments/assets/3245ee9d-3f9a-4af1-8d05-05edcefa2f14">
+<img width="1034" alt="image" src="https://github.com/user-attachments/assets/d4e582cc-e45d-41f4-b6db-faa6d1387719">
+<img width="404" alt="Screen Shot 2024-08-20 at 3 51 46 PM" src="https://github.com/user-attachments/assets/66aeb6e9-806c-4d91-9ff0-13516386fa3a">
 
 - Login to Openshift from command line  
 <img width="322" alt="Screen Shot 2024-08-19 at 4 20 09 PM" src="https://github.com/user-attachments/assets/78a1e25b-b2e9-465c-9e45-7088457b916a">
