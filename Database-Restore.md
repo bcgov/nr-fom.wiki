@@ -37,3 +37,7 @@ The restore script inside the `db/openshift.deploy.yml` file will do:
    - Rename the existing "fom" database to <OLD_FOM_DATABASE_NAME> that we defined in the environment variable
    - Create an empty database named "fom" (the backup file will run for database "fom", that's why we must name it "fom")
    - Run the backup file
+
+## Further discussion
+- Make the restore script in to a file and mount it to the cronjob container, instead of having the script directly inside the file
+- Review the database migration script to handle the on conflict situation
