@@ -17,10 +17,9 @@ FOM is using the [Openshift backup-container](https://github.com/BCDevOps/backup
 4. Do a manual backup of the current database (can do that in the database pod, so this temporary backup will be stored in the database volume)
 5. Find the CronJob config in Openshift, update the environment variables in the yaml file 
   - **BACKUP_FILE_DIR** is where the backup file you want to restore is at
-  - **OLD_FOM_DATABASE_NAME** what we want to rename the existing "fom" database
 
-<img width="1034" alt="image" src="https://github.com/user-attachments/assets/d4e582cc-e45d-41f4-b6db-faa6d1387719">
-<img width="404" alt="Screen Shot 2024-08-20 at 3 51 46 PM" src="https://github.com/user-attachments/assets/66aeb6e9-806c-4d91-9ff0-13516386fa3a">
+<img width="906" alt="image" src="https://github.com/user-attachments/assets/f47d7f44-7f5e-491c-a4ed-a2f3f75420ad">
+<img width="463" alt="Screen Shot 2024-08-22 at 10 54 13 AM" src="https://github.com/user-attachments/assets/3682c20a-f164-41b1-a8d2-bf9f45417c92">
 
 6. Login to Openshift from command line  
 <img width="322" alt="Screen Shot 2024-08-19 at 4 20 09 PM" src="https://github.com/user-attachments/assets/78a1e25b-b2e9-465c-9e45-7088457b916a">
