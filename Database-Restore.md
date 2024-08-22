@@ -12,7 +12,7 @@ FOM is using the [Openshift backup-container](https://github.com/BCDevOps/backup
 
 ## Restore process
 1. Login to the Openshift namespace
-2. Scale to 0 all apps that use the database connection
+2. Scale to 0 all apps that use the database connection (api, admin, public)
 3. Restart the database pod as a quick way of closing any other database connections
 4. Do a manual backup of the current database (can do that in the database pod, so this temporary backup will be stored in the database volume)
 5. Find the CronJob config in Openshift, update the environment variables in the yaml file 
