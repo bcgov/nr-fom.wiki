@@ -11,6 +11,14 @@ FOM is using the [Openshift backup-container](https://github.com/BCDevOps/backup
 <img width="1408" alt="Screen Shot 2024-08-14 at 3 38 57 PM" src="https://github.com/user-attachments/assets/a9df3e80-3895-4791-a17e-0932923dc24b">
 
 ## Restore process
+Prerequisite:
+  * Require Openshift command line tool(CLI). This can be found by go to top-right (question mark) icon and download the `tar` file:
+    ![image](https://github.com/user-attachments/assets/3adfe6b2-ece1-450c-99a7-a0b5c3c05bc0)
+  * Unpack the OC CLI `tar` file and copy the exactable file (`oc` file) to user's `$PATH` (usually under user's home bin folder):
+    ![image](https://github.com/user-attachments/assets/d4e95057-c517-47b4-92f2-be75447f8456)
+  * Sample command to copy from unpacked directory to bin directory: `uadmin@CA-L58347M3:~/.local/bin$ cp /home/uadmin/sw/openshift-cli/oc .`
+
+Steps:
 1. Login to the Openshift namespace
 2. Scale to 0 all apps that use the database connection (api, admin, public)
 3. Restart the database pod as a quick way of closing any other database connections
