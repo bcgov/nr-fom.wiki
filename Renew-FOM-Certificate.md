@@ -53,3 +53,16 @@ Note: To run the script on Mac, comment out the lines where it has `${ACCEPT^}`.
 
 - To verify certificate is updated, checking on the browser is the easiest way:
 ![image](https://github.com/bcgov/nr-fom/assets/81595625/27ed6415-b749-4b27-a92b-6d3e12637a59)
+
+## Troubleshooting:
+#### Next PROD deployment stuck on route
+- Error from pipeline when deploying: **`metadata.resourceVersion: Invalid value: 0x0: must be specified for an update`**
+  
+  This seems to happen if certificate was updated from command-lines (not from OpenShift console). The route is updated successful but this error only shows up during the next Github Action deployment to PROD.
+  <img width="1066" height="151" alt="image" src="https://github.com/user-attachments/assets/1425b8b3-6bd2-41d7-a10d-9e4c2548d4d8" />
+  The cause seems to be the 'command' used to update the route, OpenShift automatically adds an route annotation - `kubectl.kubernetes.io/last-applied-configuration` which previously was not in the deployment template that cause Github Action uses the template to run deployment failure.
+
+  The fix -
+  * Simply remove this additional annotation from all OpenShift routes previously updated. Then run the deployment again and it should unblock pipeline and run successfully.
+  <img width="650" height="300" alt="image" src="https://github.com/user-attachments/assets/bab6935a-fb57-4736-b354-6acccf2dd5ec" />
+
